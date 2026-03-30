@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #007AFF;
+    --color-secondary: #34C759;
+    --color-background: #FFFFFF;
+    --color-background-secondary: #F5F5F7;
+    --color-text: #1D1D1F;
+    --color-text-secondary: #86868B;
+    --color-border: #E5E5E5;
+    --color-error: #FF3B30;
+  }
+
+  .dark {
+    --color-primary: #0A84FF;
+    --color-secondary: #30D158;
+    --color-background: #1E1E1E;
+    --color-background-secondary: #2D2D2D;
+    --color-text: #F5F5F7;
+    --color-text-secondary: #A1A1A6;
+    --color-border: #3D3D3D;
+    --color-error: #FF453A;
+  }
+
+  html, body, #root {
+    @apply h-full m-0 p-0;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200;
+    @apply bg-primary text-white hover:opacity-90;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-background-secondary text-text-primary hover:bg-border;
+  }
+
+  .input {
+    @apply w-full px-4 py-2 rounded-lg border border-border;
+    @apply bg-background text-text-primary;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+    @apply placeholder:text-text-secondary;
+  }
+
+  .card {
+    @apply bg-background rounded-lg border border-border p-4;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer;
+    @apply text-text-secondary hover:bg-background-secondary hover:text-text-primary;
+    @apply transition-colors duration-150;
+  }
+
+  .sidebar-item.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
